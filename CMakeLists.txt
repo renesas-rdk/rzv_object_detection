@@ -14,7 +14,7 @@ find_package(rzv_model REQUIRED)
 find_package(rzv_yolox REQUIRED)
 find_package(rzv_yolov8 REQUIRED)
 find_package(rzv_gold_yolo REQUIRED)
-find_package(rzv_model_utils_ros2 REQUIRED)
+find_package(renesas_model_utils_ros2 REQUIRED)
 
 # Shared include directories
 set(SHARED_INCLUDE_DIRS
@@ -38,7 +38,7 @@ ament_target_dependencies(${TARGET_OBJ_DET_YOLOX}
   geometry_msgs
   rzv_model
   rzv_yolox
-  rzv_model_utils_ros2
+  renesas_model_utils_ros2
 )
 
 # create target
@@ -57,7 +57,7 @@ ament_target_dependencies(${TARGET_RPS_DET_YOLOX}
   geometry_msgs
   rzv_model
   rzv_yolox
-  rzv_model_utils_ros2
+  renesas_model_utils_ros2
 )
 
 # create target
@@ -77,7 +77,7 @@ ament_target_dependencies(${TARGET_OBJ_DET_YOLOv8}
   geometry_msgs
   rzv_model
   rzv_yolov8
-  rzv_model_utils_ros2
+  renesas_model_utils_ros2
 )
 
 # create target
@@ -96,7 +96,7 @@ ament_target_dependencies(${TARGET_OBJ_DET_GOLD_YOLO}
   geometry_msgs
   rzv_model
   rzv_gold_yolo
-  rzv_model_utils_ros2
+  renesas_model_utils_ros2
 )
 
 install(

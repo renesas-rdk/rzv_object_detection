@@ -10,8 +10,8 @@
 #include <thread>
 #include <vector>
 
+#include "renesas_model_utils_ros2/model_utils.hpp"
 #include "rzv_model/utils.hpp"
-#include "rzv_model_utils_ros2/model_utils.hpp"
 #include "rzv_yolov8/yolov8_utils.hpp"
 
 namespace rzv_object_detection
@@ -47,7 +47,7 @@ Yolov8ObjectDetection::Yolov8ObjectDetection() : Node("Yolov8ObjectDetection")
 
   // Load model config from YAML config
   // Fallback logic: User → YAML → default value
-  auto object_model = rzv_model::UtilsROS::load_model_info(
+  auto object_model = renesas_model_utils::load_v2h_model_config(
     "rzv_object_detection", model_type_, model_path_param, class_names_param);  // Object model
   model_path_ = object_model.model_path;
   class_names_ = object_model.class_names;
@@ -252,7 +252,7 @@ void Yolov8ObjectDetection::process_image(const sensor_msgs::msg::Image::SharedP
           object_detection_name->data = detection.class_name.c_str();
 
           // Add bounding box to the pose array with class label and confidence
-          rzv_model::UtilsROS::encode_bounding_box_to_poses(
+          renesas_model_utils::UtilsROS::encode_bounding_box_to_poses(
             *pose_array, detection.bbox, detection.class_name, detection.class_id,
             detection.confidence);
         }
@@ -269,7 +269,7 @@ void Yolov8ObjectDetection::process_image(const sensor_msgs::msg::Image::SharedP
       }
 
       // Publish diagnostic timing information
-      auto diagnostic_msg = rzv_model::UtilsROS::encode_inference_timing_diagnostic(
+      auto diagnostic_msg = renesas_model_utils::UtilsROS::encode_inference_timing_diagnostic(
         "YOLOv8 Object Detection Inference Timing", result->preprocess_ms, result->inference_ms,
         result->postprocess_ms);
       diagnostic_timing_publisher_->publish(std::move(diagnostic_msg));
