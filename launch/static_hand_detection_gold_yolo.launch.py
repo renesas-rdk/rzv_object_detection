@@ -7,7 +7,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch_ros.actions import Node
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable
 from launch.launch_description_sources import FrontendLaunchDescriptionSource
 
 def generate_launch_description():
@@ -95,6 +95,8 @@ def generate_launch_description():
 
     # Create and return launch description
     return LaunchDescription([
+        # Inference runs on DRP-AI; more TVM threads only busy-wait on the CPU
+        SetEnvironmentVariable('TVM_NUM_THREADS', '1'),
         image_publisher_node,
         object_detection_node,
         foxglove_hand_bbox_publisher_node,
