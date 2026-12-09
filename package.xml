@@ -16,7 +16,6 @@
   <depend>rzv_model</depend>
   <depend>rzv_yolox</depend>
   <depend>rzv_yolov8</depend>
-  <depend>rzv_gold_yolo</depend>
   <depend>renesas_model_utils_ros2</depend>
 
   <exec_depend>v4l2_camera</exec_depend>

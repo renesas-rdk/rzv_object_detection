@@ -6,7 +6,7 @@ A ROS2 package for performing object detection on Renesas RZ/V2H platform. Imple
 
 This package provides ROS2 nodes for:
 - General object detection using YOLOX Pascal VOC model
-- Hand detection using YOLOX and Gold YOLO models
+- Hand detection using the YOLOX model
 - Rock-Paper-Scissors hand detection using YOLOv8 and YOLOX models
 - Real-time camera-based detection
 - Static image-based detection
@@ -16,7 +16,6 @@ This package provides ROS2 nodes for:
 - Support for multiple detection models:
   - YOLOX Pascal VOC (20 classes)
   - YOLOX Hand Detection
-  - Gold YOLO Hand Detection
   - YOLOv8/YOLOX RPS Hand Detection
 - Configurable detection parameters
 - Integration with Foxglove Studio for visualization
@@ -33,7 +32,7 @@ This node performs object detection on incoming image streams and publishes boun
 | Parameter Name | Data Type | Default | Description |
 |----------------|-----------|---------|-------------|
 | `model_path` | string | "" | Path to the model file |
-| `model_type` | string | "yolox_pascal_voc" | Type of model to use (yolox_pascal_voc, yolox_hand, gold_yolox_hand, yolov8_rps) |
+| `model_type` | string | "yolox_pascal_voc" | Type of model to use (yolox_pascal_voc, yolox_hand, yolov8_rps) |
 | `processing_queue_size` | int | 5 | Size of the image processing queue |
 | `confidence_threshold` | float | 0.5 | Threshold for detection confidence |
 | `iou_threshold` | float | 0.45 | Threshold for IoU in NMS |
@@ -74,9 +73,6 @@ ros2 launch rzv_object_detection static_object_detection_yolox.launch.py
 
 # Hand detection on static image using YOLOX
 ros2 launch rzv_object_detection static_hand_detection_yolox.launch.py
-
-# Hand detection on static image using Gold YOLO
-ros2 launch rzv_object_detection static_hand_detection_gold_yolo.launch.py
 
 # RPS hand detection on static image using YOLOv8
 ros2 launch rzv_object_detection static_rps_hand_detection_yolov8.launch.py
@@ -144,17 +140,6 @@ ros2 launch rzv_object_detection static_rps_hand_detection_yolox.launch.py
 | yolox_object_detection | processing_queue_size | 1 | Queue size for processing |
 | yolox_object_detection | confidence_threshold | 0.8 | Confidence threshold |
 | yolox_object_detection | iou_threshold | 0.3 | IoU threshold for NMS |
-
-### static_hand_detection_gold_yolo.launch.py
-
-| Node | Parameter | Default | Description |
-|------|-----------|---------|-------------|
-| image_publisher | filename | config/test/hand_5.png | Test image path |
-| image_publisher | publish_rate | 1.0 | Image publishing rate in Hz |
-| yolox_object_detection | model_type | gold_yolo_hand | Detection model type |
-| yolox_object_detection | processing_queue_size | 1 | Queue size for processing |
-| yolox_object_detection | confidence_threshold | 0.4 | Confidence threshold |
-| yolox_object_detection | iou_threshold | 0.45 | IoU threshold for NMS |
 
 ### static_rps_hand_detection_yolov8.launch.py
 

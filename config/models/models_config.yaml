@@ -39,13 +39,10 @@ models:
   # YOLOx_s RPS models
   yolox_s_rps:
     path: "models/yolox_s_rps"
+    # Network was trained on BGR; hw preprocess outputs BGR (DOUT_RGB_ORDER=1).
+    input_order: bgr
     names:    # Classes
       0: paper
       1: rock
       2: scissor
 
-  # GOLD-YOLO models
-  gold_yolo_hand:
-    path: "models/gold_yolo_hand"
-    names:    # Classes
-      0: hand
